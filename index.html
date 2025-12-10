@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BinMaster Dashboard</title>
     <style>
+        /* General Reset and Base Styles */
         * {
             margin: 0;
             padding: 0;
@@ -16,6 +17,7 @@
             background: #f5f5f5;
         }
 
+        /* Top Bar & Header */
         .top-bar {
             background: linear-gradient(to right, #c31e1e, #8b1515);
             color: white;
@@ -66,11 +68,13 @@
             font-size: 14px;
         }
 
+        /* Layout */
         .content-wrapper {
             display: flex;
             height: calc(100vh - 120px);
         }
 
+        /* Sidebar */
         .sidebar {
             width: 185px;
             background: #2d2d2d;
@@ -86,6 +90,7 @@
             border-radius: 4px;
             font-size: 13px;
             border: 1px solid #ccc;
+            width: calc(100% - 20px); /* Fill sidebar width */
         }
 
         .nav-item {
@@ -119,10 +124,7 @@
             background: #f5f5f5;
         }
 
-        .volume-indicator {
-            display: none;
-        }
-
+        /* Toolbar & Filters */
         .toolbar {
             background: white;
             padding: 10px 20px;
@@ -162,21 +164,21 @@
             cursor: pointer;
         }
 
+        /* Sites Grid (Main Content) */
         .sites-grid {
             padding: 20px;
-            display: grid;
-            /* Changed minmax width to allow more columns if space permits, maintaining visibility */
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            display: flex; /* Use flexbox to stack sites vertically */
+            flex-direction: column;
             gap: 20px;
         }
 
-        /* 1. Hairline for Site Card (the location box) */
+        /* Site Card (The Location Box) */
         .site-card {
             background: white;
             border-radius: 8px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.1);
             padding: 15px;
-            border: 1px solid #eee; /* Very light hairline for the main site box */
+            border: 1px solid #eee; 
         }
 
         .site-header {
@@ -186,22 +188,23 @@
             color: #333;
         }
 
+        /* Tank Row (The Grouping of Tanks within a Site) */
         .tanks-row {
             display: flex;
             gap: 15px;
-            flex-wrap: wrap; /* Added for responsiveness */
+            overflow-x: auto; /* Allows horizontal scrolling if many tanks */
+            padding-bottom: 5px; /* Space for shadow/scroll bar */
         }
 
-        /* 1. Hairline for Tank Container (the individual tank/data box) */
+        /* Tank Container (The Individual Data Box for one Bin) */
         .tank-container {
-            flex: 1;
-            min-width: 300px; 
+            min-width: 320px; /* Set a fixed minimum width for each container */
             padding: 10px;
-            border: 1px solid #eee; /* Very light hairline for each tank/data box */
+            border: 1px solid #eee; 
             border-radius: 4px;
+            flex-shrink: 0; /* Prevents containers from shrinking */
         }
         
-        /* New: Group for title and icons to manage layout */
         .tank-data-header {
             display: flex;
             align-items: center;
@@ -213,7 +216,7 @@
             font-size: 13px;
             font-weight: 600;
             color: #333;
-            flex-grow: 1; /* Allows title text to occupy available space */
+            flex-grow: 1; 
             margin-right: 10px;
         }
 
@@ -223,11 +226,9 @@
             margin-bottom: 10px;
         }
 
-        /* 3. Three square icons should go next to text */
         .tank-icons {
             display: flex;
             gap: 8px;
-            margin-bottom: 0; 
             align-items: center;
         }
 
@@ -244,56 +245,31 @@
             font-size: 12px;
         }
 
-        /* 4. Green rectangle centered above the tank visual */
-        .indicator-container {
-            display: flex;
-            justify-content: center; /* Center the indicator */
-            width: 80px; /* Match the tank width */
-            margin-bottom: 5px;
-            /* Move this container to align with the tank visual below it */
-            margin-left: 0; /* Aligned with tank visual */
-        }
-
+        /* Tank Visuals and Data */
         .tank-visual {
             display: flex;
             gap: 15px;
             align-items: flex-end;
-            
         }
         
-        /* Reposition the indicator above the tank, compensating for the tank-stats width */
-        .tank-container > .indicator-container {
-            /* Use flex for the whole container to position the indicator */
-            display: flex; 
-            /* Push the indicator container to align with the left edge of the .tank element */
-            margin-left: 0;
-            justify-content: flex-start;
-        }
-        
-        /* The container for the tank and stats must align the indicator correctly */
-        .tank-visual-container {
-            display: flex;
-            gap: 15px;
-            align-items: flex-end;
-            margin-top: -30px; /* Pull it up to align below the indicator */
-        }
-        
-        .indicator {
-            width: 10px;
-            height: 25px;
-            background: #4CAF50;
-            border-radius: 2px;
-            /* margin-bottom removed */
-        }
-        
-        /* To center the indicator above the tank, we need to restructure and adjust alignment. */
         .tank-and-indicator {
             display: flex;
             flex-direction: column;
-            align-items: center; /* Center items horizontally */
-            margin-right: 15px; /* Space between tank and stats */
+            align-items: center; 
+            margin-right: 15px; 
+            margin-top: 10px; /* Adjust spacing */
         }
 
+        /* Conditional Indicator Colors */
+        .indicator {
+            width: 10px;
+            height: 25px;
+            border-radius: 2px;
+            background: #ccc; /* Default */
+        }
+        .indicator.red { background: #E53935; } 
+        .indicator.yellow { background: #FFC107; }
+        .indicator.green { background: #4CAF50; }
 
         .tank {
             width: 80px;
@@ -313,13 +289,10 @@
             transition: height 0.3s;
         }
 
-        .fill-blue {
-            background: linear-gradient(to bottom, #4444ff, #0000cc);
-        }
-
-        .fill-green {
-            background: linear-gradient(to bottom, #66ff66, #00cc00);
-        }
+        /* Conditional Fill Colors */
+        .fill-red { background: linear-gradient(to bottom, #FF8A80, #E53935); }
+        .fill-yellow { background: linear-gradient(to bottom, #FFEB3B, #FFC107); }
+        .fill-green { background: linear-gradient(to bottom, #A5D6A7, #4CAF50); }
 
         .tank-percentage {
             position: absolute;
@@ -328,8 +301,8 @@
             transform: translate(-50%, -50%);
             font-weight: bold;
             font-size: 13px;
-            color: white;
-            text-shadow: 0 0 3px rgba(0,0,0,0.5);
+            color: #333; /* Changed to dark for better visibility on all colors */
+            text-shadow: 0 0 1px rgba(255,255,255,0.5);
             z-index: 1;
         }
 
@@ -341,7 +314,7 @@
         }
 
         .tank-stats {
-            flex: 1; /* 5. Mass, Headspace, Volume, etc to the right of the tank */
+            flex: 1; 
         }
 
         .stat-row {
@@ -360,6 +333,41 @@
             font-weight: 500;
         }
     </style>
+    <script>
+        // Function to determine color class based on percentage
+        function getFillClass(percentage) {
+            if (percentage > 75) {
+                return 'green';
+            } else if (percentage >= 25) {
+                return 'yellow';
+            } else {
+                return 'red';
+            }
+        }
+
+        // Function to apply colors on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.tank-container').forEach(container => {
+                const percentageElement = container.querySelector('.tank-percentage');
+                const fillElement = container.querySelector('.tank-fill');
+                const indicatorElement = container.querySelector('.indicator');
+
+                if (percentageElement && fillElement && indicatorElement) {
+                    const percentageText = percentageElement.textContent.replace('%', '');
+                    const percentage = parseFloat(percentageText);
+                    const colorClass = getFillClass(percentage);
+
+                    // Apply fill color
+                    fillElement.classList.remove('fill-red', 'fill-yellow', 'fill-green');
+                    fillElement.classList.add(`fill-${colorClass}`);
+                    
+                    // Apply indicator color
+                    indicatorElement.classList.remove('red', 'yellow', 'green');
+                    indicatorElement.classList.add(colorClass);
+                }
+            });
+        });
+    </script>
 </head>
 <body>
     <div class="top-bar">
@@ -428,66 +436,63 @@
 
             <div class="sites-grid">
                 <div class="site-card">
-                    <div class="site-header">South Silo 0 Energy</div>
+                    <div class="site-header">Acme Location 1</div>
                     <div class="tanks-row">
                         <div class="tank-container">
                             <div class="tank-data-header">
-                                <div class="tank-title">Brine Liquid Level</div>
+                                <div class="tank-title">Bin 1</div>
                                 <div class="tank-icons">
                                     <div class="tank-icon">↗</div>
                                     <div class="tank-icon">📈</div>
                                     <div class="tank-icon">⚙️</div>
                                 </div>
                             </div>
-                            <div class="tank-location">South Silo 0 Energy</div>
+                            <div class="tank-location">Acme Location 1</div>
                             <div class="tank-visual">
                                 <div class="tank-and-indicator">
-                                    <div class="indicator"></div>
+                                    <div class="indicator green"></div>
                                     <div class="tank">
-                                        <div class="tank-fill fill-blue" style="height: 100%;"></div>
-                                        <div class="tank-percentage">100.0%</div>
+                                        <div class="tank-fill fill-green" style="height: 95%;"></div>
+                                        <div class="tank-percentage">95.0%</div>
                                     </div>
                                 </div>
                                 <div class="tank-stats">
                                     <div class="stat-row">
                                         <span class="stat-label">Mass</span>
-                                        <span class="stat-value">8.87 T</span>
+                                        <span class="stat-value">8.42 T</span>
                                     </div>
                                     <div class="stat-row">
                                         <span class="stat-label">Headspace(M)</span>
-                                        <span class="stat-value">0.00 T</span>
+                                        <span class="stat-value">0.45 T</span>
                                     </div>
                                     <div class="stat-row">
                                         <span class="stat-label">Volume</span>
-                                        <span class="stat-value">235.61 ft3</span>
+                                        <span class="stat-value">223.75 ft3</span>
                                     </div>
                                     <div class="stat-row">
                                         <span class="stat-label">Material Height</span>
-                                        <span class="stat-value">6.00 ft</span>
+                                        <span class="stat-value">5.70 ft</span>
                                     </div>
                                 </div>
-                                <div class="volume-indicator">
-                                    <div class="volume-marker" style="top: 0%;"></div>
-                                </div>
                             </div>
-                            <div class="tank-label">brine liquid</div>
+                            <div class="tank-label">liquid material</div>
                         </div>
 
                         <div class="tank-container">
                             <div class="tank-data-header">
-                                <div class="tank-title">Bulk Salt</div>
+                                <div class="tank-title">Bin 2</div>
                                 <div class="tank-icons">
                                     <div class="tank-icon">↗</div>
                                     <div class="tank-icon">📈</div>
                                     <div class="tank-icon">⚙️</div>
                                 </div>
                             </div>
-                            <div class="tank-location">South Silo 0 Energy</div>
+                            <div class="tank-location">Acme Location 1</div>
                             <div class="tank-visual">
                                 <div class="tank-and-indicator">
-                                    <div class="indicator"></div>
+                                    <div class="indicator yellow"></div>
                                     <div class="tank">
-                                        <div class="tank-fill fill-green" style="height: 67%;"></div>
+                                        <div class="tank-fill fill-yellow" style="height: 67.2%;"></div>
                                         <div class="tank-percentage">67.2%</div>
                                     </div>
                                 </div>
@@ -509,9 +514,6 @@
                                         <span class="stat-value">10.08 ft</span>
                                     </div>
                                 </div>
-                                <div class="volume-indicator">
-                                    <div class="volume-marker" style="top: 33%;"></div>
-                                </div>
                             </div>
                             <div class="tank-label">bulk salt</div>
                         </div>
@@ -519,23 +521,63 @@
                 </div>
 
                 <div class="site-card">
-                    <div class="site-header">West Silo 1</div>
+                    <div class="site-header">Acme Location 2</div>
                     <div class="tanks-row">
                         <div class="tank-container">
                             <div class="tank-data-header">
-                                <div class="tank-title">Brine Liquid Level</div>
+                                <div class="tank-title">Bin 3</div>
                                 <div class="tank-icons">
                                     <div class="tank-icon">↗</div>
                                     <div class="tank-icon">📈</div>
                                     <div class="tank-icon">⚙️</div>
                                 </div>
                             </div>
-                            <div class="tank-location">West Silo 1</div>
+                            <div class="tank-location">Acme Location 2</div>
                             <div class="tank-visual">
                                 <div class="tank-and-indicator">
-                                    <div class="indicator"></div>
+                                    <div class="indicator red"></div>
                                     <div class="tank">
-                                        <div class="tank-fill fill-blue" style="height: 88%;"></div>
+                                        <div class="tank-fill fill-red" style="height: 18.0%;"></div>
+                                        <div class="tank-percentage">18.0%</div>
+                                    </div>
+                                </div>
+                                <div class="tank-stats">
+                                    <div class="stat-row">
+                                        <span class="stat-label">Mass</span>
+                                        <span class="stat-value">1.59 T</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">Headspace(M)</span>
+                                        <span class="stat-value">7.28 T</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">Volume</span>
+                                        <span class="stat-value">42.47 ft3</span>
+                                    </div>
+                                    <div class="stat-row">
+                                        <span class="stat-label">Material Height</span>
+                                        <span class="stat-value">0.97 ft</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tank-label">liquid material</div>
+                        </div>
+
+                        <div class="tank-container">
+                            <div class="tank-data-header">
+                                <div class="tank-title">Bin 4</div>
+                                <div class="tank-icons">
+                                    <div class="tank-icon">↗</div>
+                                    <div class="tank-icon">📈</div>
+                                    <div class="tank-icon">⚙️</div>
+                                </div>
+                            </div>
+                            <div class="tank-location">Acme Location 2</div>
+                            <div class="tank-visual">
+                                <div class="tank-and-indicator">
+                                    <div class="indicator green"></div>
+                                    <div class="tank">
+                                        <div class="tank-fill fill-green" style="height: 88.0%;"></div>
                                         <div class="tank-percentage">88.0%</div>
                                     </div>
                                 </div>
@@ -557,76 +599,30 @@
                                         <span class="stat-value">5.04 ft</span>
                                     </div>
                                 </div>
-                                <div class="volume-indicator">
-                                    <div class="volume-marker" style="top: 12%;"></div>
-                                </div>
                             </div>
-                            <div class="tank-label">brine liquid</div>
-                        </div>
-
-                        <div class="tank-container">
-                            <div class="tank-data-header">
-                                <div class="tank-title">Bulk Salt</div>
-                                <div class="tank-icons">
-                                    <div class="tank-icon">↗</div>
-                                    <div class="tank-icon">📈</div>
-                                    <div class="tank-icon">⚙️</div>
-                                </div>
-                            </div>
-                            <div class="tank-location">West Silo 1</div>
-                            <div class="tank-visual">
-                                <div class="tank-and-indicator">
-                                    <div class="indicator"></div>
-                                    <div class="tank">
-                                        <div class="tank-fill fill-green" style="height: 37%;"></div>
-                                        <div class="tank-percentage">36.6%</div>
-                                    </div>
-                                </div>
-                                <div class="tank-stats">
-                                    <div class="stat-row">
-                                        <span class="stat-label">Mass</span>
-                                        <span class="stat-value">8.79 T</span>
-                                    </div>
-                                    <div class="stat-row">
-                                        <span class="stat-label">Headspace(M)</span>
-                                        <span class="stat-value">15.21 T</span>
-                                    </div>
-                                    <div class="stat-row">
-                                        <span class="stat-label">Volume</span>
-                                        <span class="stat-value">129.70 ft3</span>
-                                    </div>
-                                    <div class="stat-row">
-                                        <span class="stat-label">Material Height</span>
-                                        <span class="stat-value">5.49 ft</span>
-                                    </div>
-                                </div>
-                                <div class="volume-indicator">
-                                    <div class="volume-marker" style="top: 63%;"></div>
-                                </div>
-                            </div>
-                            <div class="tank-label">bulk salt</div>
+                            <div class="tank-label">liquid material</div>
                         </div>
                     </div>
                 </div>
 
                 <div class="site-card">
-                    <div class="site-header">East Silo 4</div>
+                    <div class="site-header">Acme Location 3</div>
                     <div class="tanks-row">
                         <div class="tank-container">
                             <div class="tank-data-header">
-                                <div class="tank-title">Brine Liquid Level</div>
+                                <div class="tank-title">Bin 5</div>
                                 <div class="tank-icons">
                                     <div class="tank-icon">↗</div>
                                     <div class="tank-icon">📈</div>
                                     <div class="tank-icon">⚙️</div>
                                 </div>
                             </div>
-                            <div class="tank-location">East Silo 4</div>
+                            <div class="tank-location">Acme Location 3</div>
                             <div class="tank-visual">
                                 <div class="tank-and-indicator">
-                                    <div class="indicator"></div>
+                                    <div class="indicator yellow"></div>
                                     <div class="tank">
-                                        <div class="tank-fill fill-blue" style="height: 47%;"></div>
+                                        <div class="tank-fill fill-yellow" style="height: 47.0%;"></div>
                                         <div class="tank-percentage">47.0%</div>
                                     </div>
                                 </div>
@@ -648,142 +644,45 @@
                                         <span class="stat-value">4.94 ft</span>
                                     </div>
                                 </div>
-                                <div class="volume-indicator">
-                                    <div class="volume-marker" style="top: 53%;"></div>
-                                </div>
                             </div>
-                            <div class="tank-label">brine liquid</div>
+                            <div class="tank-label">liquid material</div>
                         </div>
 
                         <div class="tank-container">
                             <div class="tank-data-header">
-                                <div class="tank-title">Bulk Salt</div>
+                                <div class="tank-title">Bin 6</div>
                                 <div class="tank-icons">
                                     <div class="tank-icon">↗</div>
                                     <div class="tank-icon">📈</div>
                                     <div class="tank-icon">⚙️</div>
                                 </div>
                             </div>
-                            <div class="tank-location">Memorial Hospital Jacksonville</div>
+                            <div class="tank-location">Acme Location 3</div>
                             <div class="tank-visual">
                                 <div class="tank-and-indicator">
-                                    <div class="indicator"></div>
+                                    <div class="indicator red"></div>
                                     <div class="tank">
-                                        <div class="tank-fill fill-green" style="height: 54%;"></div>
-                                        <div class="tank-percentage">53.9%</div>
+                                        <div class="tank-fill fill-red" style="height: 24.9%;"></div>
+                                        <div class="tank-percentage">24.9%</div>
                                     </div>
                                 </div>
                                 <div class="tank-stats">
                                     <div class="stat-row">
                                         <span class="stat-label">Mass</span>
-                                        <span class="stat-value">12.94 T</span>
+                                        <span class="stat-value">5.98 T</span>
                                     </div>
                                     <div class="stat-row">
                                         <span class="stat-label">Headspace(M)</span>
-                                        <span class="stat-value">11.06 T</span>
+                                        <span class="stat-value">18.02 T</span>
                                     </div>
                                     <div class="stat-row">
                                         <span class="stat-label">Volume</span>
-                                        <span class="stat-value">191.11 ft3</span>
+                                        <span class="stat-value">88.37 ft3</span>
                                     </div>
                                     <div class="stat-row">
                                         <span class="stat-label">Material Height</span>
-                                        <span class="stat-value">7.55 ft</span>
+                                        <span class="stat-value">3.50 ft</span>
                                     </div>
-                                </div>
-                                <div class="volume-indicator">
-                                    <div class="volume-marker" style="top: 46%;"></div>
-                                </div>
-                            </div>
-                            <div class="tank-label">bulk salt</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="site-card">
-                    <div class="site-header">WDW ----- Textiles ---- NSA</div>
-                    <div class="tanks-row">
-                        <div class="tank-container">
-                            <div class="tank-data-header">
-                                <div class="tank-title">Brine Liquid Level</div>
-                                <div class="tank-icons">
-                                    <div class="tank-icon">↗</div>
-                                    <div class="tank-icon">📈</div>
-                                    <div class="tank-icon">⚙️</div>
-                                </div>
-                            </div>
-                            <div class="tank-location">WDW ----- Textiles ---- NSA</div>
-                            <div class="tank-visual">
-                                <div class="tank-and-indicator">
-                                    <div class="indicator"></div>
-                                    <div class="tank">
-                                        <div class="tank-fill fill-blue" style="height: 81%;"></div>
-                                        <div class="tank-percentage">81.1%</div>
-                                    </div>
-                                </div>
-                                <div class="tank-stats">
-                                    <div class="stat-row">
-                                        <span class="stat-label">Mass</span>
-                                        <span class="stat-value">7.20 T</span>
-                                    </div>
-                                    <div class="stat-row">
-                                        <span class="stat-label">Headspace(M)</span>
-                                        <span class="stat-value">1.68 T</span>
-                                    </div>
-                                    <div class="stat-row">
-                                        <span class="stat-label">Volume</span>
-                                        <span class="stat-value">191.09 ft3</span>
-                                    </div>
-                                    <div class="stat-row">
-                                        <span class="stat-label">Material Height</span>
-                                        <span class="stat-value">4.49 ft</span>
-                                    </div>
-                                </div>
-                                <div class="volume-indicator">
-                                    <div class="volume-marker" style="top: 19%;"></div>
-                                </div>
-                            </div>
-                            <div class="tank-label">brine liquid</div>
-                        </div>
-
-                        <div class="tank-container">
-                            <div class="tank-data-header">
-                                <div class="tank-title">Bulk Salt</div>
-                                <div class="tank-icons">
-                                    <div class="tank-icon">↗</div>
-                                    <div class="tank-icon">📈</div>
-                                    <div class="tank-icon">⚙️</div>
-                                </div>
-                            </div>
-                            <div class="tank-location">WDW ----- Textiles ---- NSA</div>
-                            <div class="tank-visual">
-                                <div class="tank-and-indicator">
-                                    <div class="indicator"></div>
-                                    <div class="tank">
-                                        <div class="tank-fill fill-green" style="height: 30%;"></div>
-                                        <div class="tank-percentage">29.7%</div>
-                                    </div>
-                                </div>
-                                <div class="tank-stats">
-                                    <div class="stat-row">
-                                        <span class="stat-label">Mass</span>
-                                        <span class="stat-value">7.13 T</span>
-                                    </div>
-                                    <div class="stat-row">
-                                        <span class="stat-label">Headspace(M)</span>
-                                        <span class="stat-value">16.87 T</span>
-                                    </div>
-                                    <div class="stat-row">
-                                        <span class="stat-label">Volume</span>
-                                        <span class="stat-value">105.31 ft3</span>
-                                    </div>
-                                    <div class="stat-row">
-                                        <span class="stat-label">Material Height</span>
-                                        <span class="stat-value">2.66 ft</span>
-                                    </div>
-                                </div>
-                                <div class="volume-indicator">
-                                    <div class="volume-marker" style="top: 70%;"></div>
                                 </div>
                             </div>
                             <div class="tank-label">bulk salt</div>
