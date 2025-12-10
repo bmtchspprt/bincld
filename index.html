@@ -17,6 +17,20 @@
             background: #f5f5f5;
         }
 
+        /* Utility Classes for Status Colors */
+        .indicator {
+            width: 10px;
+            height: 25px;
+            border-radius: 2px;
+        }
+        .indicator.gray { background: #BDBDBD; }
+        .indicator.green { background: #4CAF50; } 
+        /* The default color for all will be green unless specified gray */
+
+        .fill-red { background: linear-gradient(to bottom, #FF8A80, #E53935); }
+        .fill-yellow { background: linear-gradient(to bottom, #FFEB3B, #FFC107); }
+        .fill-green { background: linear-gradient(to bottom, #A5D6A7, #4CAF50); }
+
         /* Top Bar & Header */
         .top-bar {
             background: linear-gradient(to right, #c31e1e, #8b1515);
@@ -74,202 +88,37 @@
             height: calc(100vh - 120px);
         }
 
-        /* Sidebar */
-        .sidebar {
-            width: 185px;
-            background: #2d2d2d;
-            color: white;
-            padding: 0;
-        }
+        /* Sidebar, Main Content, Toolbar (Styles unchanged from previous step) */
+        .sidebar { width: 185px; background: #2d2d2d; color: white; padding: 0; }
+        .user-select { background: white; color: #333; padding: 10px; margin: 10px; border-radius: 4px; font-size: 13px; border: 1px solid #ccc; width: calc(100% - 20px); }
+        .nav-item { padding: 12px 15px; cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 10px; border-left: 3px solid transparent; }
+        .nav-item:hover { background: #3d3d3d; }
+        .nav-item.active { background: #c31e1e; border-left-color: #fff; }
+        .nav-item .has-arrow::after { content: '›'; margin-left: auto; font-size: 18px; }
 
-        .user-select {
-            background: white;
-            color: #333;
-            padding: 10px;
-            margin: 10px;
-            border-radius: 4px;
-            font-size: 13px;
-            border: 1px solid #ccc;
-            width: calc(100% - 20px); /* Fill sidebar width */
-        }
+        .main-content { flex: 1; overflow-y: auto; background: #f5f5f5; }
+        .toolbar { background: white; padding: 10px 20px; border-bottom: 1px solid #ddd; display: flex; gap: 10px; align-items: center; }
+        .tab { padding: 8px 15px; cursor: pointer; border: 1px solid #ddd; background: #f5f5f5; font-size: 13px; }
+        .tab.active { background: white; border-bottom-color: white; }
 
-        .nav-item {
-            padding: 12px 15px;
-            cursor: pointer;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border-left: 3px solid transparent;
-        }
-
-        .nav-item:hover {
-            background: #3d3d3d;
-        }
-
-        .nav-item.active {
-            background: #c31e1e;
-            border-left-color: #fff;
-        }
-
-        .nav-item .has-arrow::after {
-            content: '›';
-            margin-left: auto;
-            font-size: 18px;
-        }
-
-        .main-content {
-            flex: 1;
-            overflow-y: auto;
-            background: #f5f5f5;
-        }
-
-        /* Toolbar & Filters */
-        .toolbar {
-            background: white;
-            padding: 10px 20px;
-            border-bottom: 1px solid #ddd;
-            display: flex;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .tab {
-            padding: 8px 15px;
-            cursor: pointer;
-            border: 1px solid #ddd;
-            background: #f5f5f5;
-            font-size: 13px;
-        }
-
-        .tab.active {
-            background: white;
-            border-bottom-color: white;
-        }
-
-        .filters {
-            background: white;
-            padding: 10px 20px;
-            display: flex;
-            gap: 10px;
-            border-bottom: 1px solid #ddd;
-        }
-
-        .filter-select {
-            padding: 6px 25px 6px 10px;
-            border: 1px solid #ccc;
-            border-radius: 3px;
-            font-size: 13px;
-            background: white;
-            cursor: pointer;
-        }
+        .filters { background: white; padding: 10px 20px; display: flex; gap: 10px; border-bottom: 1px solid #ddd; }
+        .filter-select { padding: 6px 25px 6px 10px; border: 1px solid #ccc; border-radius: 3px; font-size: 13px; background: white; cursor: pointer; }
 
         /* Sites Grid (Main Content) */
-        .sites-grid {
-            padding: 20px;
-            display: flex; /* Use flexbox to stack sites vertically */
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        /* Site Card (The Location Box) */
-        .site-card {
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            padding: 15px;
-            border: 1px solid #eee; 
-        }
-
-        .site-header {
-            font-size: 16px;
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: #333;
-        }
-
-        /* Tank Row (The Grouping of Tanks within a Site) */
-        .tanks-row {
-            display: flex;
-            gap: 15px;
-            overflow-x: auto; /* Allows horizontal scrolling if many tanks */
-            padding-bottom: 5px; /* Space for shadow/scroll bar */
-        }
-
-        /* Tank Container (The Individual Data Box for one Bin) */
-        .tank-container {
-            min-width: 320px; /* Set a fixed minimum width for each container */
-            padding: 10px;
-            border: 1px solid #eee; 
-            border-radius: 4px;
-            flex-shrink: 0; /* Prevents containers from shrinking */
-        }
+        .sites-grid { padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+        .site-card { background: white; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); padding: 15px; border: 1px solid #eee; }
+        .site-header { font-size: 16px; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .tanks-row { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 5px; }
+        .tank-container { min-width: 320px; padding: 10px; border: 1px solid #eee; border-radius: 4px; flex-shrink: 0; }
         
-        .tank-data-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 5px;
-        }
+        .tank-data-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 5px; }
+        .tank-title { font-size: 13px; font-weight: 600; color: #333; flex-grow: 1; margin-right: 10px; }
+        .tank-location { font-size: 11px; color: #666; margin-bottom: 10px; }
+        .tank-icons { display: flex; gap: 8px; align-items: center; }
+        .tank-icon { width: 20px; height: 20px; border: 1px solid #ccc; border-radius: 3px; cursor: pointer; background: white; display: flex; align-items: center; justify-content: center; font-size: 12px; }
 
-        .tank-title {
-            font-size: 13px;
-            font-weight: 600;
-            color: #333;
-            flex-grow: 1; 
-            margin-right: 10px;
-        }
-
-        .tank-location {
-            font-size: 11px;
-            color: #666;
-            margin-bottom: 10px;
-        }
-
-        .tank-icons {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .tank-icon {
-            width: 20px;
-            height: 20px;
-            border: 1px solid #ccc;
-            border-radius: 3px;
-            cursor: pointer;
-            background: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 12px;
-        }
-
-        /* Tank Visuals and Data */
-        .tank-visual {
-            display: flex;
-            gap: 15px;
-            align-items: flex-end;
-        }
-        
-        .tank-and-indicator {
-            display: flex;
-            flex-direction: column;
-            align-items: center; 
-            margin-right: 15px; 
-            margin-top: 10px; /* Adjust spacing */
-        }
-
-        /* Conditional Indicator Colors */
-        .indicator {
-            width: 10px;
-            height: 25px;
-            border-radius: 2px;
-            background: #ccc; /* Default */
-        }
-        .indicator.red { background: #E53935; } 
-        .indicator.yellow { background: #FFC107; }
-        .indicator.green { background: #4CAF50; }
+        .tank-visual { display: flex; gap: 15px; align-items: flex-end; }
+        .tank-and-indicator { display: flex; flex-direction: column; align-items: center; margin-right: 15px; margin-top: 10px; }
 
         .tank {
             width: 80px;
@@ -288,12 +137,7 @@
             right: 0;
             transition: height 0.3s;
         }
-
-        /* Conditional Fill Colors */
-        .fill-red { background: linear-gradient(to bottom, #FF8A80, #E53935); }
-        .fill-yellow { background: linear-gradient(to bottom, #FFEB3B, #FFC107); }
-        .fill-green { background: linear-gradient(to bottom, #A5D6A7, #4CAF50); }
-
+        
         .tank-percentage {
             position: absolute;
             top: 50%;
@@ -301,7 +145,7 @@
             transform: translate(-50%, -50%);
             font-weight: bold;
             font-size: 13px;
-            color: #333; /* Changed to dark for better visibility on all colors */
+            color: #333; 
             text-shadow: 0 0 1px rgba(255,255,255,0.5);
             z-index: 1;
         }
@@ -313,28 +157,120 @@
             margin-top: 5px;
         }
 
-        .tank-stats {
-            flex: 1; 
+        .tank-stats { flex: 1; }
+        .stat-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 12px; }
+        .stat-label { color: #666; }
+        .stat-value { color: #333; font-weight: 500; }
+
+        /* --- New Scenario/Modal Styles --- */
+        #play-scenario-btn {
+            background: #2196F3;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        #play-scenario-btn:hover { background: #1976D2; }
+
+        .modal-overlay {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            justify-content: center;
+            align-items: center;
         }
 
-        .stat-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-            font-size: 12px;
+        .modal-content {
+            background-color: #fefefe;
+            margin: 15% auto; 
+            padding: 30px;
+            border: 1px solid #888;
+            width: 400px; 
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            text-align: center;
         }
 
-        .stat-label {
-            color: #666;
+        .modal-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #c31e1e;
         }
 
-        .stat-value {
+        .modal-body p {
+            margin-bottom: 15px;
+            line-height: 1.4;
             color: #333;
+        }
+
+        .modal-input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .modal-input-group label {
+            display: block;
+            font-size: 13px;
             font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .modal-input-group input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .modal-footer {
+            margin-top: 20px;
+        }
+
+        .modal-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .modal-btn:hover { background-color: #45a049; }
+
+        .processing-message {
+            display: none;
+            color: #c31e1e;
+            font-weight: bold;
+            margin-top: 15px;
         }
     </style>
     <script>
-        // Function to determine color class based on percentage
+        const BIN_DATA = [
+            { id: 'bin-1', title: 'Bin 1', label: 'liquid material', percentage: 95.0, site: 'Acme Location 1' },
+            { id: 'bin-2', title: 'Bin 2', label: 'bulk salt', percentage: 67.2, site: 'Acme Location 1' },
+            { id: 'bin-3', title: 'Bin 3', label: 'liquid material', percentage: 18.0, site: 'Acme Location 2', status: 'gray' },
+            { id: 'bin-4', title: 'Bin 4', label: 'liquid material', percentage: 88.0, site: 'Acme Location 2', status: 'gray' },
+            { id: 'bin-5', title: 'Bin 5', label: 'liquid material', percentage: 47.0, site: 'Acme Location 3' },
+            { id: 'bin-6', title: 'Bin 6', label: 'bulk salt', percentage: 24.9, site: 'Acme Location 3', status: 'gray' },
+            // Add more bins here if needed
+        ];
+        
+        let currentBinIndex = 0;
+
         function getFillClass(percentage) {
             if (percentage > 75) {
                 return 'green';
@@ -344,28 +280,155 @@
                 return 'red';
             }
         }
-
-        // Function to apply colors on page load
-        document.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('.tank-container').forEach(container => {
-                const percentageElement = container.querySelector('.tank-percentage');
-                const fillElement = container.querySelector('.tank-fill');
-                const indicatorElement = container.querySelector('.indicator');
-
-                if (percentageElement && fillElement && indicatorElement) {
-                    const percentageText = percentageElement.textContent.replace('%', '');
-                    const percentage = parseFloat(percentageText);
-                    const colorClass = getFillClass(percentage);
+        
+        function applyInitialColors() {
+            BIN_DATA.forEach(data => {
+                const container = document.getElementById(data.id);
+                if (container) {
+                    const fillElement = container.querySelector('.tank-fill');
+                    const indicatorElement = container.querySelector('.indicator');
+                    const colorClass = getFillClass(data.percentage);
 
                     // Apply fill color
                     fillElement.classList.remove('fill-red', 'fill-yellow', 'fill-green');
                     fillElement.classList.add(`fill-${colorClass}`);
                     
-                    // Apply indicator color
-                    indicatorElement.classList.remove('red', 'yellow', 'green');
-                    indicatorElement.classList.add(colorClass);
+                    // Apply initial indicator color (Green default, Gray for specified)
+                    indicatorElement.classList.remove('green', 'gray');
+                    indicatorElement.classList.add(data.status === 'gray' ? 'gray' : 'green');
                 }
             });
+        }
+
+        // --- SCENARIO LOGIC ---
+
+        function showModal(content) {
+            const overlay = document.getElementById('modal-overlay');
+            const modalContent = document.getElementById('modal-content');
+            modalContent.innerHTML = content;
+            overlay.style.display = 'flex';
+        }
+
+        function hideModal() {
+            document.getElementById('modal-overlay').style.display = 'none';
+        }
+
+        function startScenario() {
+            document.getElementById('play-scenario-btn').disabled = true;
+            currentBinIndex = 0;
+            showWelcomePopup();
+        }
+
+        function showWelcomePopup() {
+            const content = `
+                <div class="modal-title">Welcome to BinCloud!</div>
+                <div class="modal-body">
+                    <p>You've done some great work connecting sensors to your new BinCloud. Let's add some data to define your system.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn" onclick="showBinDefinitionPopup()">Next</button>
+                </div>
+            `;
+            showModal(content);
+        }
+
+        function showBinDefinitionPopup() {
+            if (currentBinIndex >= BIN_DATA.length) {
+                showModal(`
+                    <div class="modal-title">Setup Complete!</div>
+                    <div class="modal-body"><p>All bins have been defined. Your system is now fully configured. You can start monitoring!</p></div>
+                    <div class="modal-footer"><button class="modal-btn" onclick="hideModal()">Close Dashboard</button></div>
+                `);
+                return;
+            }
+
+            const bin = BIN_DATA[currentBinIndex];
+            
+            const content = `
+                <div class="modal-title">Bin Definition Wizard</div>
+                <div class="modal-body">
+                    <p><strong>${bin.title}</strong> is reading well. Let's define it:</p>
+                    
+                    <div class="modal-input-group">
+                        <label for="binName">1. What would you like to call this Bin?</label>
+                        <input type="text" id="binName" value="${bin.title}" placeholder="e.g., Cement Silo 1">
+                    </div>
+
+                    <div class="modal-input-group">
+                        <label for="materialName">2. What kind of material do you have in here?</label>
+                        <input type="text" id="materialName" value="${bin.label}" placeholder="e.g., Portland Cement">
+                    </div>
+                    
+                    <div class="modal-input-group">
+                        <label for="bulkDensity">3. What is the bulk density of that material? (lb/ft³)</label>
+                        <input type="number" id="bulkDensity" value="94" placeholder="e.g., 94">
+                    </div>
+
+                    <p style="font-weight: bold; margin-top: 20px;">Great! Let's do dimensions!</p>
+
+                    <div class="modal-input-group">
+                        <label for="wallHeight">4. What is the straight wall height? (ft)</label>
+                        <input type="number" id="wallHeight" value="10" placeholder="e.g., 10">
+                    </div>
+
+                    <div class="modal-input-group">
+                        <label for="coneHeight">5. What is the cone height? (ft)</label>
+                        <input type="number" id="coneHeight" value="2" placeholder="e.g., 2">
+                    </div>
+
+                    <div class="modal-input-group">
+                        <label for="diameter">6. What is the diameter? (ft)</label>
+                        <input type="number" id="diameter" value="8" placeholder="e.g., 8">
+                    </div>
+                    
+                    <div class="processing-message" id="processing-msg">Processing... Please wait.</div>
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn" onclick="processBinData()">Define & Next</button>
+                </div>
+            `;
+            showModal(content);
+        }
+
+        function processBinData() {
+            const bin = BIN_DATA[currentBinIndex];
+            const binName = document.getElementById('binName').value || bin.title;
+            const materialName = document.getElementById('materialName').value || bin.label;
+
+            // Simulate processing
+            document.getElementById('processing-msg').style.display = 'block';
+            document.querySelector('.modal-footer button').disabled = true;
+
+            setTimeout(() => {
+                // Update the dashboard UI
+                const container = document.getElementById(bin.id);
+                if (container) {
+                    // Update Title
+                    container.querySelector('.tank-title').textContent = binName;
+                    // Update Label
+                    container.querySelector('.tank-label').textContent = materialName.toLowerCase();
+                    // Change status indicator to green
+                    const indicator = container.querySelector('.indicator');
+                    if (indicator) {
+                        indicator.classList.remove('gray');
+                        indicator.classList.add('green');
+                    }
+                }
+                
+                // Advance to the next bin
+                currentBinIndex++;
+                hideModal();
+                document.getElementById('processing-msg').style.display = 'none';
+                
+                // Recursively show the next definition popup
+                showBinDefinitionPopup();
+            }, 1500); // 1.5 second delay to simulate processing
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applyInitialColors();
+            document.getElementById('play-scenario-btn').addEventListener('click', startScenario);
         });
     </script>
 </head>
@@ -409,6 +472,7 @@
                 <div class="tab">BinView</div>
                 <div class="tab">SiteView</div>
                 <div class="tab">OverView</div>
+                <button id="play-scenario-btn">▶ Start Setup Scenario</button>
             </div>
 
             <div class="filters">
@@ -438,7 +502,7 @@
                 <div class="site-card">
                     <div class="site-header">Acme Location 1</div>
                     <div class="tanks-row">
-                        <div class="tank-container">
+                        <div class="tank-container" id="bin-1">
                             <div class="tank-data-header">
                                 <div class="tank-title">Bin 1</div>
                                 <div class="tank-icons">
@@ -452,33 +516,29 @@
                                 <div class="tank-and-indicator">
                                     <div class="indicator green"></div>
                                     <div class="tank">
-                                        <div class="tank-fill fill-green" style="height: 95%;"></div>
+                                        <div class="tank-fill fill-green" style="height: 95.0%;"></div>
                                         <div class="tank-percentage">95.0%</div>
                                     </div>
                                 </div>
                                 <div class="tank-stats">
                                     <div class="stat-row">
-                                        <span class="stat-label">Mass</span>
-                                        <span class="stat-value">8.42 T</span>
+                                        <span class="stat-label">Mass</span><span class="stat-value">8.42 T</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Headspace(M)</span>
-                                        <span class="stat-value">0.45 T</span>
+                                        <span class="stat-label">Headspace(M)</span><span class="stat-value">0.45 T</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Volume</span>
-                                        <span class="stat-value">223.75 ft3</span>
+                                        <span class="stat-label">Volume</span><span class="stat-value">223.75 ft3</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Material Height</span>
-                                        <span class="stat-value">5.70 ft</span>
+                                        <span class="stat-label">Material Height</span><span class="stat-value">5.70 ft</span>
                                     </div>
                                 </div>
                             </div>
                             <div class="tank-label">liquid material</div>
                         </div>
 
-                        <div class="tank-container">
+                        <div class="tank-container" id="bin-2">
                             <div class="tank-data-header">
                                 <div class="tank-title">Bin 2</div>
                                 <div class="tank-icons">
@@ -490,7 +550,7 @@
                             <div class="tank-location">Acme Location 1</div>
                             <div class="tank-visual">
                                 <div class="tank-and-indicator">
-                                    <div class="indicator yellow"></div>
+                                    <div class="indicator green"></div>
                                     <div class="tank">
                                         <div class="tank-fill fill-yellow" style="height: 67.2%;"></div>
                                         <div class="tank-percentage">67.2%</div>
@@ -498,20 +558,16 @@
                                 </div>
                                 <div class="tank-stats">
                                     <div class="stat-row">
-                                        <span class="stat-label">Mass</span>
-                                        <span class="stat-value">16.14 T</span>
+                                        <span class="stat-label">Mass</span><span class="stat-value">16.14 T</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Headspace(M)</span>
-                                        <span class="stat-value">7.86 T</span>
+                                        <span class="stat-label">Headspace(M)</span><span class="stat-value">7.86 T</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Volume</span>
-                                        <span class="stat-value">238.22 ft3</span>
+                                        <span class="stat-label">Volume</span><span class="stat-value">238.22 ft3</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Material Height</span>
-                                        <span class="stat-value">10.08 ft</span>
+                                        <span class="stat-label">Material Height</span><span class="stat-value">10.08 ft</span>
                                     </div>
                                 </div>
                             </div>
@@ -523,7 +579,7 @@
                 <div class="site-card">
                     <div class="site-header">Acme Location 2</div>
                     <div class="tanks-row">
-                        <div class="tank-container">
+                        <div class="tank-container" id="bin-3">
                             <div class="tank-data-header">
                                 <div class="tank-title">Bin 3</div>
                                 <div class="tank-icons">
@@ -535,7 +591,7 @@
                             <div class="tank-location">Acme Location 2</div>
                             <div class="tank-visual">
                                 <div class="tank-and-indicator">
-                                    <div class="indicator red"></div>
+                                    <div class="indicator gray"></div>
                                     <div class="tank">
                                         <div class="tank-fill fill-red" style="height: 18.0%;"></div>
                                         <div class="tank-percentage">18.0%</div>
@@ -543,27 +599,23 @@
                                 </div>
                                 <div class="tank-stats">
                                     <div class="stat-row">
-                                        <span class="stat-label">Mass</span>
-                                        <span class="stat-value">1.59 T</span>
+                                        <span class="stat-label">Mass</span><span class="stat-value">1.59 T</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Headspace(M)</span>
-                                        <span class="stat-value">7.28 T</span>
+                                        <span class="stat-label">Headspace(M)</span><span class="stat-value">7.28 T</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Volume</span>
-                                        <span class="stat-value">42.47 ft3</span>
+                                        <span class="stat-label">Volume</span><span class="stat-value">42.47 ft3</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Material Height</span>
-                                        <span class="stat-value">0.97 ft</span>
+                                        <span class="stat-label">Material Height</span><span class="stat-value">0.97 ft</span>
                                     </div>
                                 </div>
                             </div>
                             <div class="tank-label">liquid material</div>
                         </div>
 
-                        <div class="tank-container">
+                        <div class="tank-container" id="bin-4">
                             <div class="tank-data-header">
                                 <div class="tank-title">Bin 4</div>
                                 <div class="tank-icons">
@@ -575,7 +627,7 @@
                             <div class="tank-location">Acme Location 2</div>
                             <div class="tank-visual">
                                 <div class="tank-and-indicator">
-                                    <div class="indicator green"></div>
+                                    <div class="indicator gray"></div>
                                     <div class="tank">
                                         <div class="tank-fill fill-green" style="height: 88.0%;"></div>
                                         <div class="tank-percentage">88.0%</div>
@@ -583,20 +635,16 @@
                                 </div>
                                 <div class="tank-stats">
                                     <div class="stat-row">
-                                        <span class="stat-label">Mass</span>
-                                        <span class="stat-value">7.81 T</span>
+                                        <span class="stat-label">Mass</span><span class="stat-value">7.81 T</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Headspace(M)</span>
-                                        <span class="stat-value">1.06 T</span>
+                                        <span class="stat-label">Headspace(M)</span><span class="stat-value">1.06 T</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Volume</span>
-                                        <span class="stat-value">207.35 ft3</span>
+                                        <span class="stat-label">Volume</span><span class="stat-value">207.35 ft3</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Material Height</span>
-                                        <span class="stat-value">5.04 ft</span>
+                                        <span class="stat-label">Material Height</span><span class="stat-value">5.04 ft</span>
                                     </div>
                                 </div>
                             </div>
@@ -608,7 +656,7 @@
                 <div class="site-card">
                     <div class="site-header">Acme Location 3</div>
                     <div class="tanks-row">
-                        <div class="tank-container">
+                        <div class="tank-container" id="bin-5">
                             <div class="tank-data-header">
                                 <div class="tank-title">Bin 5</div>
                                 <div class="tank-icons">
@@ -620,7 +668,7 @@
                             <div class="tank-location">Acme Location 3</div>
                             <div class="tank-visual">
                                 <div class="tank-and-indicator">
-                                    <div class="indicator yellow"></div>
+                                    <div class="indicator green"></div>
                                     <div class="tank">
                                         <div class="tank-fill fill-yellow" style="height: 47.0%;"></div>
                                         <div class="tank-percentage">47.0%</div>
@@ -628,27 +676,23 @@
                                 </div>
                                 <div class="tank-stats">
                                     <div class="stat-row">
-                                        <span class="stat-label">Mass</span>
-                                        <span class="stat-value">4.17 T</span>
+                                        <span class="stat-label">Mass</span><span class="stat-value">4.17 T</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Headspace(M)</span>
-                                        <span class="stat-value">4.70 T</span>
+                                        <span class="stat-label">Headspace(M)</span><span class="stat-value">4.70 T</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Volume</span>
-                                        <span class="stat-value">110.75 ft3</span>
+                                        <span class="stat-label">Volume</span><span class="stat-value">110.75 ft3</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Material Height</span>
-                                        <span class="stat-value">4.94 ft</span>
+                                        <span class="stat-label">Material Height</span><span class="stat-value">4.94 ft</span>
                                     </div>
                                 </div>
                             </div>
                             <div class="tank-label">liquid material</div>
                         </div>
 
-                        <div class="tank-container">
+                        <div class="tank-container" id="bin-6">
                             <div class="tank-data-header">
                                 <div class="tank-title">Bin 6</div>
                                 <div class="tank-icons">
@@ -660,7 +704,7 @@
                             <div class="tank-location">Acme Location 3</div>
                             <div class="tank-visual">
                                 <div class="tank-and-indicator">
-                                    <div class="indicator red"></div>
+                                    <div class="indicator gray"></div>
                                     <div class="tank">
                                         <div class="tank-fill fill-red" style="height: 24.9%;"></div>
                                         <div class="tank-percentage">24.9%</div>
@@ -668,20 +712,16 @@
                                 </div>
                                 <div class="tank-stats">
                                     <div class="stat-row">
-                                        <span class="stat-label">Mass</span>
-                                        <span class="stat-value">5.98 T</span>
+                                        <span class="stat-label">Mass</span><span class="stat-value">5.98 T</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Headspace(M)</span>
-                                        <span class="stat-value">18.02 T</span>
+                                        <span class="stat-label">Headspace(M)</span><span class="stat-value">18.02 T</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Volume</span>
-                                        <span class="stat-value">88.37 ft3</span>
+                                        <span class="stat-label">Volume</span><span class="stat-value">88.37 ft3</span>
                                     </div>
                                     <div class="stat-row">
-                                        <span class="stat-label">Material Height</span>
-                                        <span class="stat-value">3.50 ft</span>
+                                        <span class="stat-label">Material Height</span><span class="stat-value">3.50 ft</span>
                                     </div>
                                 </div>
                             </div>
@@ -691,6 +731,11 @@
                 </div>
             </div>
         </div>
+    </div>
+    
+    <div id="modal-overlay" class="modal-overlay">
+        <div id="modal-content" class="modal-content">
+            </div>
     </div>
 </body>
 </html>
