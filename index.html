@@ -23,9 +23,10 @@
             height: 25px;
             border-radius: 2px;
         }
-        .indicator.gray { background: #BDBDBD; }
+        /* Bin 3, Bin 4, Bin 6 are gray to start */
+        .indicator.gray { background: #BDBDBD; } 
+        /* All others start green, and bins that are defined will turn green */
         .indicator.green { background: #4CAF50; } 
-        /* The default color for all will be green unless specified gray */
 
         .fill-red { background: linear-gradient(to bottom, #FF8A80, #E53935); }
         .fill-yellow { background: linear-gradient(to bottom, #FFEB3B, #FFC107); }
@@ -162,7 +163,7 @@
         .stat-label { color: #666; }
         .stat-value { color: #333; font-weight: 500; }
 
-        /* --- New Scenario/Modal Styles --- */
+        /* --- Scenario/Modal Styles --- */
         #play-scenario-btn {
             background: #2196F3;
             color: white;
@@ -173,7 +174,8 @@
             cursor: pointer;
             transition: background 0.2s;
         }
-        #play-scenario-btn:hover { background: #1976D2; }
+        #play-scenario-btn:hover:not(:disabled) { background: #1976D2; }
+        #play-scenario-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
         .modal-overlay {
             display: none; /* Hidden by default */
@@ -212,6 +214,11 @@
             line-height: 1.4;
             color: #333;
         }
+        .modal-body strong.error-text {
+            color: #E53935;
+            display: block;
+            margin-top: 10px;
+        }
 
         .modal-input-group {
             margin-bottom: 15px;
@@ -236,6 +243,9 @@
 
         .modal-footer {
             margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         .modal-btn {
@@ -249,7 +259,16 @@
             font-weight: bold;
             transition: background 0.2s;
         }
-        .modal-btn:hover { background-color: #45a049; }
+        .modal-btn:hover:not(:disabled) { background-color: #45a049; }
+        .modal-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        .modal-btn.secondary {
+            background-color: #757575;
+            font-weight: normal;
+            padding: 8px 15px;
+            font-size: 12px;
+        }
+        .modal-btn.secondary:hover { background-color: #616161; }
 
         .processing-message {
             display: none;
@@ -259,17 +278,18 @@
         }
     </style>
     <script>
+        // Array of bin objects, now including 'id' for easy targeting and 'status' for initial color
         const BIN_DATA = [
-            { id: 'bin-1', title: 'Bin 1', label: 'liquid material', percentage: 95.0, site: 'Acme Location 1' },
-            { id: 'bin-2', title: 'Bin 2', label: 'bulk salt', percentage: 67.2, site: 'Acme Location 1' },
-            { id: 'bin-3', title: 'Bin 3', label: 'liquid material', percentage: 18.0, site: 'Acme Location 2', status: 'gray' },
+            { id: 'bin-1', title: 'Bin 1', label: 'liquid material', percentage: 95.0, site: 'Acme Location 1', status: 'green' },
+            { id: 'bin-2', title: 'Bin 2', label: 'bulk salt', percentage: 67.2, site: 'Acme Location 1', status: 'green' },
+            { id: 'bin-3', title: 'Bin 3', label: 'liquid material', percentage: 18.0, site: 'Acme Location 2', status: 'gray', troubleshooting: true }, // Troubleshooting flag
             { id: 'bin-4', title: 'Bin 4', label: 'liquid material', percentage: 88.0, site: 'Acme Location 2', status: 'gray' },
-            { id: 'bin-5', title: 'Bin 5', label: 'liquid material', percentage: 47.0, site: 'Acme Location 3' },
+            { id: 'bin-5', title: 'Bin 5', label: 'liquid material', percentage: 47.0, site: 'Acme Location 3', status: 'green' },
             { id: 'bin-6', title: 'Bin 6', label: 'bulk salt', percentage: 24.9, site: 'Acme Location 3', status: 'gray' },
-            // Add more bins here if needed
         ];
         
         let currentBinIndex = 0;
+        let scenarioActive = false;
 
         function getFillClass(percentage) {
             if (percentage > 75) {
@@ -293,14 +313,14 @@
                     fillElement.classList.remove('fill-red', 'fill-yellow', 'fill-green');
                     fillElement.classList.add(`fill-${colorClass}`);
                     
-                    // Apply initial indicator color (Green default, Gray for specified)
+                    // Apply initial indicator color (based on status property)
                     indicatorElement.classList.remove('green', 'gray');
-                    indicatorElement.classList.add(data.status === 'gray' ? 'gray' : 'green');
+                    indicatorElement.classList.add(data.status);
                 }
             });
         }
 
-        // --- SCENARIO LOGIC ---
+        // --- SCENARIO/MODAL FUNCTIONS ---
 
         function showModal(content) {
             const overlay = document.getElementById('modal-overlay');
@@ -313,10 +333,26 @@
             document.getElementById('modal-overlay').style.display = 'none';
         }
 
+        function stopScenario() {
+            scenarioActive = false;
+            hideModal();
+            // Simulate saving state by setting button to disabled (can be re-enabled for next session)
+            document.getElementById('play-scenario-btn').textContent = "▶ Resume Setup Scenario";
+            // For this demo, we'll re-enable it so the user can continue where they left off
+            document.getElementById('play-scenario-btn').disabled = false;
+        }
+
         function startScenario() {
+            scenarioActive = true;
             document.getElementById('play-scenario-btn').disabled = true;
-            currentBinIndex = 0;
-            showWelcomePopup();
+            document.getElementById('play-scenario-btn').textContent = "Scenario Running...";
+
+            // Check if we are resuming or starting fresh
+            if (currentBinIndex === 0) {
+                showWelcomePopup();
+            } else {
+                showBinDefinitionPopup(); // Resume at the current bin
+            }
         }
 
         function showWelcomePopup() {
@@ -327,6 +363,25 @@
                 </div>
                 <div class="modal-footer">
                     <button class="modal-btn" onclick="showBinDefinitionPopup()">Next</button>
+                    <button class="modal-btn secondary" onclick="stopScenario()">Save and Continue Later</button>
+                </div>
+            `;
+            showModal(content);
+        }
+
+        function showTroubleshootingPopup(bin) {
+             const content = `
+                <div class="modal-title">Connectivity Glitch</div>
+                <div class="modal-body">
+                    <p><strong>Whoops! We anticipated a ${bin.title}, but can't seem to connect to it.</strong></p>
+                    <p class="error-text" style="color: #E53935;">
+                        Please double check wiring, sensor settings, addressing, etc. Once it's "talking" to BinCloud that gray indicator will turn green. 
+                    </p>
+                    <p>Don't fret, this is common. Just a little glitch. But we're on a roll, so go ahead and continue to define your bins before troubleshooting this one.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="modal-btn" onclick="skipBinDefinition()">Continue to Next Bin</button>
+                    <button class="modal-btn secondary" onclick="stopScenario()">Save and Continue Later</button>
                 </div>
             `;
             showModal(content);
@@ -336,14 +391,22 @@
             if (currentBinIndex >= BIN_DATA.length) {
                 showModal(`
                     <div class="modal-title">Setup Complete!</div>
-                    <div class="modal-body"><p>All bins have been defined. Your system is now fully configured. You can start monitoring!</p></div>
-                    <div class="modal-footer"><button class="modal-btn" onclick="hideModal()">Close Dashboard</button></div>
+                    <div class="modal-body"><p>All defined bins have been configured. Your system is now set up!</p></div>
+                    <div class="modal-footer">
+                        <button class="modal-btn" onclick="hideModal(); document.getElementById('play-scenario-btn').disabled = false; document.getElementById('play-scenario-btn').textContent = '▶ Start Setup Scenario';">Finish</button>
+                    </div>
                 `);
                 return;
             }
 
             const bin = BIN_DATA[currentBinIndex];
             
+            // Check for Bin 3 troubleshooting step
+            if (bin.troubleshooting) {
+                return showTroubleshootingPopup(bin);
+            }
+
+            // Standard Bin Definition Popup
             const content = `
                 <div class="modal-title">Bin Definition Wizard</div>
                 <div class="modal-body">
@@ -385,9 +448,16 @@
                 </div>
                 <div class="modal-footer">
                     <button class="modal-btn" onclick="processBinData()">Define & Next</button>
+                    <button class="modal-btn secondary" onclick="stopScenario()">Save and Continue Later</button>
                 </div>
             `;
             showModal(content);
+        }
+        
+        function skipBinDefinition() {
+            currentBinIndex++;
+            hideModal();
+            showBinDefinitionPopup();
         }
 
         function processBinData() {
@@ -397,7 +467,7 @@
 
             // Simulate processing
             document.getElementById('processing-msg').style.display = 'block';
-            document.querySelector('.modal-footer button').disabled = true;
+            document.querySelector('.modal-footer .modal-btn:not(.secondary)').disabled = true;
 
             setTimeout(() => {
                 // Update the dashboard UI
@@ -407,7 +477,7 @@
                     container.querySelector('.tank-title').textContent = binName;
                     // Update Label
                     container.querySelector('.tank-label').textContent = materialName.toLowerCase();
-                    // Change status indicator to green
+                    // Change status indicator to green if it was not already
                     const indicator = container.querySelector('.indicator');
                     if (indicator) {
                         indicator.classList.remove('gray');
